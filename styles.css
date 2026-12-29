@@ -40,3 +40,13 @@
 @media(max-width:1000px){.hero{gap:28px}.hero-art{height:410px}}
 @media(max-width:740px){.nav{height:67px}.hero{padding-top:40px;min-height:0;gap:18px}.hero h1{font-size:clamp(65px,13.7vw,96px)}.hero-art{height:350px}.availability{margin-bottom:24px}.section{padding:64px 0}.projects{gap:25px}.project-visual{aspect-ratio:1.38}.project-info{padding:15px 0 20px}.book-site-copy strong{font-size:clamp(27px,7vw,53px)}.furniture-copy{font-size:clamp(28px,6.9vw,52px)}.rental-card strong{font-size:clamp(25px,6.3vw,50px)}.phone strong{font-size:clamp(13px,3vw,21px)}.phone small{font-size:clamp(5px,1.3vw,8px)}.book-cover strong{font-size:clamp(12px,4vw,26px)}.book-site-copy p,.furniture-copy p{font-size:clamp(6px,1.4vw,10px)}.about{padding:60px 0}.about-copy>p{font-size:16px}.contact-card{padding:35px 23px}}
 .project-visual:has(.project-preview){padding:0}.project-preview{display:block;width:100%;height:100%;object-fit:contain;background:#f4f5f2}
+
+.socials{border-top:1px solid var(--line);padding-top:26px;margin-top:10px}
+.socials h3{text-transform:uppercase;margin-bottom:10px}
+.socials ul{display:flex;flex-wrap:wrap;gap:4px clamp(24px,3vw,50px);list-style:none;margin:0;padding:0}
+.socials a{display:inline-flex;align-items:center;min-height:44px;gap:9px;font-size:15px;font-weight:600}
+.socials span{color:var(--accent);font-size:13px}
+.socials a:hover,.socials a:focus-visible{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+@media(max-width:1100px){.socials ul{display:grid;grid-template-columns:repeat(3,1fr);column-gap:12px}}
+@media(max-width:740px){.socials ul{grid-template-columns:repeat(2,1fr)}.socials a{font-size:14px;gap:7px}}
+@media(max-width:360px){.socials a{gap:5px;font-size:13px}.socials svg{width:16px}}
