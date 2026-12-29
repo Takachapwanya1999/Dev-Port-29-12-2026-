@@ -33,7 +33,7 @@ document.querySelectorAll('.filter').forEach(button => {
       b.setAttribute('aria-pressed', String(b === button));
     });
     document.querySelectorAll('.project').forEach(project => {
-      project.hidden = button.dataset.filter !== 'all' && project.dataset.category !== button.dataset.filter;
+      project.hidden = button.dataset.filter !== 'all' && !project.dataset.category.split(' ').includes(button.dataset.filter);
     });
   });
 });
@@ -64,6 +64,23 @@ const projects = {
     tags: ['SaaS', 'Product design', 'Full-stack']
   }
 };
+const liveFeatures = {
+  rusetat: ["Trip planning and visa information","Au pair and recruitment programmes","Online enquiries and account access"],
+  clippulse: ["Campaign and submission tracking","Manual view verification","Earnings based on views per thousand"],
+  travel: ["Day-by-day trip planning","Client proposal links","Online proposal review and approval"],
+  smartdeals: ["Service guides and vehicle listings","Online enquiries and request tracking","Client and staff workspaces"]
+};
+for (const [id, features] of Object.entries(liveFeatures)) {
+  const card = document.querySelector(`[data-project="${id}"]`).closest('.project');
+  const link = card.querySelector('.project-link');
+  projects[id] = {
+    title: card.querySelector('h3').textContent,
+    label: card.querySelector('.project-meta span:last-child').textContent,
+    description: card.querySelector('p').textContent,
+    tags: Array.from(card.querySelectorAll('.tags span'), tag => tag.textContent),
+    features, url: link.href, linkText: link.textContent
+  };
+}
 const dialog = document.querySelector('#project-dialog');
 let previousFocus;
 document.querySelectorAll('[data-project]').forEach(button => {
@@ -79,6 +96,7 @@ document.querySelectorAll('[data-project]').forEach(button => {
     document.querySelector('#dialog-tags').replaceChildren(...project.tags.map(tag => Object.assign(document.createElement('span'), {textContent: tag})));
     const link = document.querySelector('#dialog-link');
     link.hidden = !project.url;
+    link.textContent = project.linkText || 'Visit website ↗';
     if (project.url) link.href = project.url; else link.removeAttribute('href');
     dialog.showModal();
     dialog.querySelector('.close').focus();

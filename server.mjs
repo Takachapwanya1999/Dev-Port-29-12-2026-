@@ -7,7 +7,10 @@ const content = { '/': 'index.html', '/index.html': 'index.html', '/styles.css':
 for (const file of ['ChapTech-Horizontal.svg', 'ChapTech-Horizontal-DarkBG.svg', 'ChapTech-Symbol.svg']) {
   content['/' + file] = file;
 }
-const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml' };
+for (const file of ['rusetat.jpg', 'clippulse.jpg', 'travel.jpg', 'smartdeals.jpg']) {
+  content['/' + file] = file;
+}
+const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg' };
 const port = Number(process.env.PORT || 5173);
 const server = http.createServer(async (req, res) => {
   const pathname = new URL(req.url, 'http://localhost').pathname;
