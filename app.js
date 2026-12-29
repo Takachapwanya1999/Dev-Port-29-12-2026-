@@ -49,7 +49,7 @@ const projects = {
     title: 'Farai Furnitures', label: 'BUSINESS WEBSITE · WEB DEVELOPMENT',
     description: 'A responsive website for a furniture manufacturing and upholstery business in Chloorkop, Edenvale, South Africa. It was designed to communicate services and help prospective customers get in touch.',
     features: ['Service and gallery sections', 'Contact and enquiry experience', 'Responsive page layouts'],
-    tags: ['HTML', 'CSS', 'JavaScript'], url: 'https://faraifurnitures.co.za/'
+    tags: ['HTML', 'CSS', 'JavaScript']
   },
   dashboard: {
     title: 'Tech Galore', label: 'SOFTWARE · DEVELOPMENT PROJECT',
